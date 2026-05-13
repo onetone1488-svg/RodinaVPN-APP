@@ -22,6 +22,18 @@ jobs:
           channel: 'stable'
           cache: true
 
+      - name: Download hiddify-core native library (Windows)
+        shell: pwsh
+        run: |
+          $props = Get-Content dependencies.properties | Where-Object { $_ -match 'core.version' }
+          $version = ($props -split '=')[1].Trim()
+          Write-Host "Core version: $version"
+          New-Item -ItemType Directory -Force -Path "hiddify-core\bin"
+          $url = "https://github.com/hiddify/hiddify-next-core/releases/download/v$version/hiddify-core-windows-amd64.tar.gz"
+          curl.exe -L $url -o core-windows.tar.gz
+          tar -xzf core-windows.tar.gz -C "hiddify-core\bin\"
+          Get-ChildItem "hiddify-core\bin\"
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -31,13 +43,8 @@ jobs:
       - name: Build Windows
         run: flutter build windows --release
 
-      - name: Create installer (NSIS)
-        uses: joncloud/makensis-action@v4
-        if: hashFiles('installer.nsi') != ''
-        with:
-          script-file: installer.nsi
-
       - name: Zip Windows build
+        shell: pwsh
         run: |
           Compress-Archive -Path "build\windows\x64\runner\Release\*" `
             -DestinationPath "RodinaVPN-Windows-${{ github.ref_name }}.zip"
