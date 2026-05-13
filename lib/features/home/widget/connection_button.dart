@@ -359,7 +359,7 @@ class _LiquidGlassButtonState extends State<_LiquidGlassButton>
           ),
         ),
 
-        const Gap(28),
+        const SizedBox(height: 28),
 
         // Status label with animated slide
         AnimatedSwitcher(
