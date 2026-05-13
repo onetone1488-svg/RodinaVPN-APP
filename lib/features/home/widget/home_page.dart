@@ -1,7 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:hiddify/core/localization/translations.dart';
 import 'package:hiddify/core/router/bottom_sheets/bottom_sheets_notifier.dart';
 import 'package:hiddify/features/home/widget/connection_button.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
@@ -14,11 +13,9 @@ class HomePage extends HookConsumerWidget {
   const HomePage({super.key});
 
   static const Color _navy = Color(0xFF1B3668);
-  static const Color _orange = Color(0xFFF5820D);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = ref.watch(translationsProvider).requireValue;
     final activeProfile = ref.watch(activeProfileProvider);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
@@ -71,6 +68,7 @@ class HomePage extends HookConsumerWidget {
                       _GlassIconButton(
                         icon: Icons.tune_rounded,
                         isDark: isDark,
+                        tooltip: 'Настройки',
                         onTap: () => ref
                             .read(bottomSheetsNotifierProvider.notifier)
                             .showQuickSettings(),
@@ -80,6 +78,7 @@ class HomePage extends HookConsumerWidget {
                         icon: Icons.add_rounded,
                         isDark: isDark,
                         accent: true,
+                        tooltip: 'Добавить подписку',
                         onTap: () => ref
                             .read(bottomSheetsNotifierProvider.notifier)
                             .showAddProfile(),
@@ -297,11 +296,13 @@ class _GlassIconButton extends StatelessWidget {
     required this.icon,
     required this.isDark,
     required this.onTap,
+    required this.tooltip,
     this.accent = false,
   });
   final IconData icon;
   final bool isDark;
   final VoidCallback onTap;
+  final String tooltip;
   final bool accent;
 
   static const Color _orange = Color(0xFFF5820D);
@@ -309,7 +310,9 @@ class _GlassIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return Tooltip(
+      message: tooltip,
+      child: GestureDetector(
       onTap: onTap,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(13),
@@ -345,6 +348,7 @@ class _GlassIconButton extends StatelessWidget {
             ),
           ),
         ),
+      ),
       ),
     );
   }
