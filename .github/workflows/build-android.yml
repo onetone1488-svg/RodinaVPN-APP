@@ -33,7 +33,7 @@ jobs:
           CORE_VERSION=$(grep 'core.version' dependencies.properties | cut -d'=' -f2)
           echo "Core version: $CORE_VERSION"
           mkdir -p android/app/libs
-          curl -L "https://github.com/hiddify/hiddify-next-core/releases/download/v${CORE_VERSION}/hiddify-core-android.tar.gz" | tar xz -C android/app/libs/
+          curl -L "https://github.com/hiddify/hiddify-core/releases/download/v${CORE_VERSION}/hiddify-lib-android.tar.gz" | tar xz -C android/app/libs/
           ls android/app/libs/
 
       - name: Install dependencies
